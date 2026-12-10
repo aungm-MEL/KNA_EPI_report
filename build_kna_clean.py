@@ -464,7 +464,6 @@ def build_indicators_2025() -> "pd.DataFrame":
     Targets are taken from the pre-defined programme plan.
     Achievement counts (U1 Male/Female, 1-5 Male/Female) are left blank (NaN)
     and will be filled in a later stage.
-    2024 rows are intentionally empty (NaN targets) as per reporting convention.
     """
     INDICATORS = [
         "Penta3 under 1-yr-old",
@@ -481,30 +480,41 @@ def build_indicators_2025() -> "pd.DataFrame":
 
     # Quarterly targets [Q1, Q2, Q3, Q4] — None means no target set for that quarter
     TARGETS = {
-        2024: {ind: [None, None, None, None] for ind in INDICATORS},
+        2024: {
+            "Penta3 under 1-yr-old":           [2240 / 4] * 4,
+            "MMR1 under 1-yr-old":             [2240 / 4] * 4,
+            "Penta1 under 5-yr-old":           [4600 / 4] * 4,
+            "Penta3 under 5-yr-old":           [3680 / 4] * 4,
+            "MMR1 under 5-yr-old":             [3800 / 4] * 4,
+            "MMR2 under 5-yr-old":             [3040 / 4] * 4,
+            "Full dose under 5-yr-old":        [4000 / 4] * 4,
+            "At least one dose under 5-yr-old":[10000 / 4] * 4,
+            "Td ALOD":                         [3000 / 4] * 4,
+            "Td Two Doses":                    [None] * 4,
+        },
         2025: {
-            "Penta3 under 1-yr-old":           [1600/3,    1600/3,    1600/3,    1600/3],
-            "MMR1 under 1-yr-old":             [1400/3,    1400/3,    1400/3,    1400/3],
-            "Penta1 under 5-yr-old":           [4250/3,    4250/3,    4250/3,    4250/3],
-            "Penta3 under 5-yr-old":           [3400/3,    3400/3,    3400/3,    3400/3],
-            "MMR1 under 5-yr-old":             [1275.0,    1275.0,    1275.0,    1275.0],
-            "MMR2 under 5-yr-old":             [1020.0,    1020.0,    1020.0,    1020.0],
-            "Full dose under 5-yr-old":        [6025/6,    6025/6,    6025/6,    6025/6],
-            "At least one dose under 5-yr-old":[7000/3,    7000/3,    7000/3,    7000/3],
-            "Td ALOD":                         [2000/3,    2000/3,    2000/3,    2000/3],
-            "Td Two Doses":                    [2725/6,    2725/6,    2725/6,    2725/6],
+            "Penta3 under 1-yr-old":           [3200 * 0.7 / 4] * 4,
+            "MMR1 under 1-yr-old":             [2800 * 0.7 / 4] * 4,
+            "Penta1 under 5-yr-old":           [8500 * 0.7 / 4] * 4,
+            "Penta3 under 5-yr-old":           [6800 * 0.7 / 4] * 4,
+            "MMR1 under 5-yr-old":             [7650 * 0.7 / 4] * 4,
+            "MMR2 under 5-yr-old":             [6120 * 0.7 / 4] * 4,
+            "Full dose under 5-yr-old":        [6025 * 0.7 / 4] * 4,
+            "At least one dose under 5-yr-old":[14000 * 0.7 / 4] * 4,
+            "Td ALOD":                         [4000 * 0.7 / 4] * 4,
+            "Td Two Doses":                    [2725 * 0.7 / 4] * 4,
         },
         2026: {
-            "Penta3 under 1-yr-old":           [4078/3,    4078/3,    None,       None],
-            "MMR1 under 1-yr-old":             [2848/3,    2848/3,    None,       None],
-            "Penta1 under 5-yr-old":           [3170.0,    3170.0,    None,       None],
-            "Penta3 under 5-yr-old":           [8560/3,    8560/3,    None,       None],
-            "MMR1 under 5-yr-old":             [8662/3,    8662/3,    None,       None],
-            "MMR2 under 5-yr-old":             [7796/3,    7796/3,    None,       None],
-            "Full dose under 5-yr-old":        [9838/3,    9838/3,    None,       None],
-            "At least one dose under 5-yr-old":[17572/3,   17572/3,   None,       None],
-            "Td ALOD":                         [4144/3,    4144/3,    None,       None],
-            "Td Two Doses":                    [2900/3,    2900/3,    None,       None],
+            "Penta3 under 1-yr-old":           [1359 * 0.7 / 2] * 2 + [1700 * 0.7 / 2] * 2,
+            "MMR1 under 1-yr-old":             [1062 * 0.7 / 2] * 2 + [1912 * 0.7 / 2] * 2,
+            "Penta1 under 5-yr-old":           [3245 * 0.7 / 2] * 2 + [1089 * 0.7 / 2] * 2,
+            "Penta3 under 5-yr-old":           [2921 * 0.7 / 2] * 2 + [980 * 0.7 / 2] * 2,
+            "MMR1 under 5-yr-old":             [3123 * 0.7 / 2] * 2 + [786 * 0.7 / 2] * 2,
+            "MMR2 under 5-yr-old":             [2811 * 0.7 / 2] * 2 + [707 * 0.7 / 2] * 2,
+            "Full dose under 5-yr-old":        [4146 * 0.7 / 2] * 2 + [40 * 0.7 / 2] * 2,
+            "At least one dose under 5-yr-old":[7276 * 0.7 / 2] * 2 + [1921 * 0.7 / 2] * 2,
+            "Td ALOD":                         [2072 * 0.7 / 2] * 2 + [1928 * 0.7 / 2] * 2,
+            "Td Two Doses":                    [1450 * 0.7 / 2] * 2 + [1550 * 0.7 / 2] * 2,
         },
     }
 
@@ -939,8 +949,8 @@ def build_td2_indicator() -> "pd.DataFrame":
     """
     Td2_indicator sheet: quarterly Td Two Doses target + achievement (blank).
     4 data rows (2023, 2024, 2025, 2026).
-    2025: Q1-Q4 target = 2725/6 each.
-    2026: Q1-Q2 target = 2900/3 each; Q3-Q4 = blank.
+    2025: Q1-Q4 target = 2725 * 0.7 / 4 each.
+    2026: Q1-Q2 target = 1450 * 0.7 / 2; Q3-Q4 = 1550 * 0.7 / 2.
     """
     rows = [
         {"Period": 2023, "Organization": "KNA", "Project Name": "REACH-KK",
@@ -957,16 +967,16 @@ def build_td2_indicator() -> "pd.DataFrame":
          "Q4 Target": None, "Q4 Achievement": None},
         {"Period": 2025, "Organization": "KNA", "Project Name": "REACH-KK",
          "Indicators": "Td Two Doses",
-         "Q1 Target": 2725 / 6, "Q1 Achievement": None,
-         "Q2 Target": 2725 / 6, "Q2 Achievement": None,
-         "Q3 Target": 2725 / 6, "Q3 Achievement": None,
-         "Q4 Target": 2725 / 6, "Q4 Achievement": None},
+         "Q1 Target": 2725 * 0.7 / 4, "Q1 Achievement": None,
+         "Q2 Target": 2725 * 0.7 / 4, "Q2 Achievement": None,
+         "Q3 Target": 2725 * 0.7 / 4, "Q3 Achievement": None,
+         "Q4 Target": 2725 * 0.7 / 4, "Q4 Achievement": None},
         {"Period": 2026, "Organization": "KNA", "Project Name": "REACH-KK",
          "Indicators": "Td Two Doses",
-         "Q1 Target": 2900 / 3, "Q1 Achievement": None,
-         "Q2 Target": 2900 / 3, "Q2 Achievement": None,
-         "Q3 Target": None, "Q3 Achievement": None,
-         "Q4 Target": None, "Q4 Achievement": None},
+         "Q1 Target": 1450 * 0.7 / 2, "Q1 Achievement": None,
+         "Q2 Target": 1450 * 0.7 / 2, "Q2 Achievement": None,
+         "Q3 Target": 1550 * 0.7 / 2, "Q3 Achievement": None,
+         "Q4 Target": 1550 * 0.7 / 2, "Q4 Achievement": None},
     ]
     return pd.DataFrame(rows)
 
